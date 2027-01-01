@@ -142,7 +142,7 @@ func _ready() -> void:
 
 	%RefLayer.set_pressed_no_signal(document.reference.z_index == 0)
 
-	%ResizePopup.request_resize.connect(func(w: int, h: int) -> void: document.resize(Vector2i(w, h)))
+	%ResizePopup.request_resize.connect(func(size: Vector2i, offset: Vector2i) -> void: document.resize(size, offset))
 
 	%LospecSlugPopup.slug_successful.connect(change_palette)
 

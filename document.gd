@@ -912,25 +912,27 @@ func make_new(
 
 	dirty = false
 
-func resize(to: Vector2i) -> void:
+func resize(to: Vector2i, offset: Vector2i = Vector2i.ZERO) -> void:
 	assert(to == to.abs(),  "document size is negative somewhere")
+	assert(document_size.x == 0 or offset.x < document_size.x, "offset.x out of bounds")
+	assert(document_size.y == 0 or offset.y < document_size.y, "offset.y out of bounds")
 
 	var new_data: PackedByteArray = []
 	new_data.resize(to.x * to.y * 2)
 	new_data.fill(0)
+	var src_size: Vector2i = document_size - offset
+	
+	# Blit rect section from old data to new data
+	for y: int in range(src_size.y):
+		for x: int in range(src_size.x):
+			var src_pos: Vector2i = Vector2i(offset.x + x, offset.y + y)
+			var src_idx: int = (src_pos.y * document_size.x + src_pos.x) * 2
+			if x < to.x and y < to.y:
+				var dst_idx: int = (y * to.x + x) * 2
+				new_data[dst_idx    ] = data[src_idx    ]
+				new_data[dst_idx + 1] = data[src_idx + 1]
 
-	var old_pos: int
-	var new_pos: int
-
-	for fillin_y: int in range(to.y):
-		for fillin_x: int in range(mini(document_size.x, to.x)):
-			old_pos = (((fillin_y * document_size.x) + fillin_x) * 2)
-			new_pos = (((fillin_y * to.x) + fillin_x) * 2)
-			if old_pos < len(data):
-				new_data[new_pos] = data[old_pos]
-				new_data[new_pos + 1] = data[old_pos + 1]
-
-	data = new_data.duplicate()
+	data = new_data.duplicate() # TODO(marcsov): is this necessary?
 
 	dirty = true
 	document_size = to
@@ -940,6 +942,7 @@ func resize(to: Vector2i) -> void:
 
 	display_bg_image.crop(to.x * glyph_size.x, to.y * glyph_size.y)
 	display_bg_texture.set_image(display_bg_image)
+	
 	update_display()
 
 # HACK BECAUSE MAKING RESIZE SMARTER IS HARD AND I DON'T WANNA THINK ABOUT IT

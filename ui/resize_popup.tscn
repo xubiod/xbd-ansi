@@ -7,7 +7,7 @@ disable_3d = true
 oversampling_override = 1.0
 title = "Resize"
 initial_position = 2
-size = Vector2i(400, 160)
+size = Vector2i(563, 223)
 visible = true
 borderless = false
 always_on_top = true
@@ -72,6 +72,56 @@ custom_minimum_size = Vector2(8, 0)
 layout_mode = 2
 
 [node name="HeightSpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/Height" unique_id=1424445789]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 65535.0
+rounded = true
+alignment = 2
+suffix = "chars"
+
+[node name="OffsetX" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=202558380]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/OffsetX" unique_id=497359359]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Offset X:"
+horizontal_alignment = 2
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/OffsetX" unique_id=1318701019]
+custom_minimum_size = Vector2(8, 0)
+layout_mode = 2
+
+[node name="OffsetXSpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/OffsetX" unique_id=1205929788]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 65535.0
+rounded = true
+alignment = 2
+suffix = "chars"
+
+[node name="OffsetY" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1829506886]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/OffsetY" unique_id=1358257902]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Offset Y:"
+horizontal_alignment = 2
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/OffsetY" unique_id=1447174052]
+custom_minimum_size = Vector2(8, 0)
+layout_mode = 2
+
+[node name="OffsetYSpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/OffsetY" unique_id=862745967]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
