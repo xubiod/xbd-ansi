@@ -159,5 +159,7 @@ text = "Confirm"
 [connection signal="popup_hide" from="." to="." method="_on_popup_hide"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/Width/WidthSpinBox" to="." method="_size_check"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/Height/HeightSpinBox" to="." method="_size_check"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/OffsetX/OffsetXSpinBox" to="." method="_size_check"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/OffsetY/OffsetYSpinBox" to="." method="_size_check"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Buttons/Cancel" to="." method="_on_cancel_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Buttons/Confirm" to="." method="_on_confirm_pressed"]
