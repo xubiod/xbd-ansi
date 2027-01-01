@@ -1041,9 +1041,10 @@ func save_xbin_to_buffer() -> PackedByteArray:
 		stream.put_data(ansifnt.font_data)
 
 	stream.put_data(data)
-
-	sauce.type_for_xbin(document_size.x, document_size.y)
-	stream.put_data(sauce.save_to_buffer(stream.get_size()))
+	
+	if sauce != null:
+		sauce.type_for_xbin(document_size.x, document_size.y)
+		stream.put_data(sauce.save_to_buffer(stream.get_size()))
 	return stream.data_array
 #endregion
 
